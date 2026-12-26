@@ -20,7 +20,7 @@ const FAQ = [
   ['Bagaimana kalau salah memasukkan User ID?', 'Segera hubungi kami lewat WhatsApp dengan menyertakan Order ID. Periksa kembali User ID sebelum membayar, ya.']
 ];
 
-// Alamat: #home, #katalog, #cara, #voucher/roblox, #checkout, #pesanan/GUE-..., #history
+// Alamat: #home, #katalog, #cara, #voucher/roblox, #checkout, #pesanan/GUE-..., #history, #news, #news/<id>
 function route() {
   const [nama, param] = decodeURIComponent(location.hash.slice(1)).split('/');
   const anchor = ['katalog', 'cara'].includes(nama) && nama;
@@ -40,6 +40,7 @@ function route() {
   if (page === 'checkout') renderCheckout();
   if (page === 'pesanan') bukaPesanan(param);
   if (page === 'history') loadHistory();
+  if (page === 'news') bukaNews(param);
 
   if (anchor) document.getElementById(anchor).scrollIntoView();
   else scrollTo({ top: 0, behavior: 'instant' });

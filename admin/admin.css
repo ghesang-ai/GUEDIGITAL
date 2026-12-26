@@ -56,7 +56,11 @@ dialog h2{font-size:26px} dialog .lead{font-size:16px;margin:10px 0 22px}
 .field textarea{height:auto;min-height:120px;padding:14px 16px;resize:vertical;display:block} .field select:focus,.field textarea:focus{border-color:var(--blue)}
 .dua{display:flex;gap:12px;margin-top:24px} .dua .btn{flex:1}
 
+dialog.lebar{width:min(680px,100% - 32px)} .field .tinggi{min-height:260px} .field input.file{height:auto;padding:12px 14px} dialog .field+.field{margin-top:18px}
+.orow.berita{grid-template-columns:78px minmax(0,1fr) 130px 180px} .orow.berita .aksi{display:flex;justify-content:end} .btn.bad{color:var(--red)}
+
 @media(max-width:860px){
+  .orow.berita{grid-template-columns:60px minmax(0,1fr) auto} .orow.berita .aksi{grid-column:2/-1;justify-content:start}
   .nav .btn.sm{margin-left:auto}
   .stats{grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 48px} .stat{padding:18px}
   .adm{padding-bottom:140px}

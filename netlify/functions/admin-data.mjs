@@ -1,6 +1,7 @@
 /* ============================================
    GUEDIGITAL — Data untuk halaman admin (khusus admin)
    ?apa=katalog                      seluruh katalog, termasuk harga modal
+   ?apa=news                         semua artikel, termasuk draf
    ?apa=orders&limit=&sejak=&q=      pesanan terbaru + semua yang perlu diproses.
                                      sejak = pesanan mulai waktu itu ikut dimuat, q = cari Order ID
    ============================================ */
@@ -18,6 +19,8 @@ export default async (req) => {
 
   try {
     if (q.get('apa') === 'katalog') return json(200, { ok: true, products: (await baca('katalog'))?.products || [] });
+
+    if (q.get('apa') === 'news') return json(200, { ok: true, items: (await baca('news'))?.items || [] });
 
     const [semua, proses] = await Promise.all([daftarKunci('order/'), daftarKunci('proses/')]);
     semua.sort().reverse(); // kode diawali waktu, jadi urutan ini = terbaru dulu

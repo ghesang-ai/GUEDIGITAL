@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>News — GUEDIGITAL Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-page="news">
+<main class="wrap adm">
+  <div class="head"><div><h1 class="title">News</h1><p class="lead">Artikel seputar gadget yang tampil di toko.</p></div><button class="btn sm" id="tulis">Tulis artikel</button></div>
+  <div class="list" id="news" aria-live="polite"></div>
+</main>
+
+<dialog id="dlg" class="lebar" aria-labelledby="dlg-t"><form id="dlg-f" novalidate>
+  <h2 id="dlg-t"></h2>
+  <div class="field" style="margin-top:22px"><label for="n-judul">Judul</label><input id="n-judul" maxlength="150" autocomplete="off"></div>
+  <div class="field"><label for="n-isi">Isi artikel</label><textarea id="n-isi" class="tinggi" maxlength="20000" aria-describedby="n-h"></textarea><p class="hint" id="n-h">Beri satu baris kosong untuk memulai paragraf baru.</p></div>
+  <div class="field"><label for="n-foto">Gambar (opsional)</label><input type="file" id="n-foto" class="file" accept="image/png,image/jpeg,image/webp"><p class="hint" id="n-foto-h"></p></div>
+  <div class="field"><label for="n-sumber">Alamat sumber (opsional)</label><input id="n-sumber" type="url" maxlength="500" autocomplete="off" placeholder="https://"></div>
+  <label class="sw" style="margin-top:14px"><input type="checkbox" role="switch" id="n-terbit">Tampilkan di toko</label>
+  <p class="err" id="dlg-e" role="alert" hidden></p>
+  <div class="dua"><button type="button" class="btn soft" id="dlg-x">Batal</button><button class="btn" id="dlg-ok">Simpan</button></div>
+</form></dialog>
+
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/art.js"></script>
+<script src="/admin/admin.js"></script>
+<script>
+let _items = [], _edit = null, _awal = '';
+
+async function muatNews() {
+  $('#news').innerHTML = memuatBaris(3);
+  try {
+    _items = (await adminData({ apa: 'news' })).items;
+    $('#news').innerHTML = _items.map(baris).join('') || '<div class="empty">Belum ada artikel. Klik "Tulis artikel" untuk membuat yang pertama.</div>';
+  } catch (err) {
+    $('#news').innerHTML = kotakGagal(err.message, 'ulang');
+    $('#ulang').onclick = () => { muatNews(); };
+  }
+}
+
+const baris = a => `<div class="orow berita">${voucherCard({ image_url: a.image_url })}<div><b>${escapeHtml(a.title)}</b><small>${formatTanggal(a.published_at || a.created_at)}</small></div>
+  <div class="st"><i class="${a.is_published ? 'ok' : 'wait'}">${a.is_published ? 'Tampil di toko' : 'Draf'}</i></div>
+  <div class="aksi"><button class="btn sm soft" data-ubah="${a.id}">Ubah</button><button class="btn sm soft bad" data-hapus="${a.id}">Hapus</button></div></div>`;
+
+const isian = () => JSON.stringify([$('#n-judul').value, $('#n-isi').value, $('#n-sumber').value, $('#n-terbit').checked, $('#n-foto').files.length]);
+
+function bukaForm(a) {
+  _edit = a || null;
+  $('#dlg-t').textContent = a ? 'Ubah artikel' : 'Tulis artikel';
+  $('#n-judul').value = a?.title || '';
+  $('#n-isi').value = a?.body || '';
+  $('#n-sumber').value = a?.source || '';
+  $('#n-terbit').checked = a?.is_published ?? true;
+  $('#n-foto').value = '';
+  $('#n-foto-h').textContent = a?.image_url ? 'Sudah ada gambar. Pilih file baru hanya kalau mau menggantinya.' : 'JPG, PNG, atau WebP. Pakai foto milikmu sendiri atau yang memang boleh dipakai.';
+  $('#dlg-e').hidden = true;
+  _awal = isian();
+  $('#dlg').showModal();
+}
+
+// Tulisan yang belum disimpan tidak hilang begitu saja
+function tutupForm(e) {
+  e.preventDefault();
+  if (!$('#dlg-ok').disabled && (isian() === _awal || confirm('Tulisan ini belum disimpan. Tetap tutup?'))) $('#dlg').close();
+}
+$('#dlg').addEventListener('cancel', tutupForm);
+$('#dlg-x').onclick = tutupForm;
+$('#tulis').onclick = () => { bukaForm(); };
+
+$('#dlg-f').onsubmit = async e => {
+  e.preventDefault();
+  const salah = m => { $('#dlg-e').textContent = m; $('#dlg-e').hidden = false; };
+  const title = $('#n-judul').value.trim(), body = $('#n-isi').value.trim(), file = $('#n-foto').files[0];
+  if (!title || !body) return salah('Isi judul dan artikelnya dulu, ya.');
+  const pulih = tombolMemuat($('#dlg-ok'), 'Menyimpan'), terbit = $('#n-terbit').checked;
+  try {
+    await adminUpdate('save_news', _edit?.id ?? null, { title, body, source: $('#n-sumber').value.trim(), is_published: terbit, ...(file ? { image: await kecilkan(file, 1600) } : {}) });
+    $('#dlg').close();
+    showToast(terbit ? 'Artikel tersimpan. Tampil di toko dalam 1 menit.' : 'Artikel tersimpan sebagai draf.');
+    muatNews();
+  } catch (err) {
+    salah(err.message);
+  } finally {
+    pulih();
+  }
+};
+
+$('#news').onclick = async e => {
+  const { ubah, hapus } = e.target.dataset;
+  if (ubah) bukaForm(_items.find(a => a.id === ubah));
+  if (hapus && confirm(`Hapus "${_items.find(a => a.id === hapus).title}"? Artikel yang dihapus tidak bisa dikembalikan.`)) {
+    const pulih = tombolMemuat(e.target, 'Menghapus');
+    try {
+      await adminUpdate('delete_news', hapus);
+      showToast('Artikel dihapus.');
+      muatNews();
+    } catch (err) {
+      showToast(err.message);
+      pulih();
+    }
+  }
+};
+
+pasangNavigasi();
+muatNews();
+</script>
+</body>
+</html>

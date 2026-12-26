@@ -26,6 +26,8 @@ const AKSI = {
   update_stock: async (id, v) => Number.isInteger(v) && v >= 0 && v <= 99999 ? hasilUbah(await ubahNominal(id, { stock: v })) : salah(),
   upload_image: unggahGambar,
   add_codes: tambahKode,
+  save_news: simpanNews,
+  delete_news: hapusNews,
   import_catalog: pasangKatalog,
   complete_order: selesaikanOrder
 };
@@ -75,12 +77,21 @@ async function tambahKode(id, value) {
   return json(200, { ok: true, ditambah, sisa: r.data.sisa.length });
 }
 
-async function unggahGambar(slug, value) {
+// Simpan gambar dari browser. Return alamatnya, atau null kalau bukan gambar yang diterima
+async function simpanGambar(value) {
   const jenis = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' }[value?.type];
   const isi = Buffer.from(String(value?.data || ''), 'base64');
-  if (!jenis || !isi.length || isi.length > 1.5e6) return salah('Gambar harus JPG, PNG, atau WebP.');
-  const nama = `${crypto.randomUUID()}.${jenis}`, url = '/gambar/' + nama;
+  if (!jenis || !isi.length || isi.length > 3e6) return null;
+  const nama = `${crypto.randomUUID()}.${jenis}`;
   await store().set('gambar/' + nama, new Blob([isi]));
+  return '/gambar/' + nama;
+}
+const buangGambar = async url => { if (url?.startsWith('/gambar/')) await store().delete(url.slice(1)).catch(() => {}); };
+const GAMBAR_SALAH = 'Gambar harus JPG, PNG, atau WebP, dan tidak terlalu besar.';
+
+async function unggahGambar(slug, value) {
+  const url = await simpanGambar(value);
+  if (!url) return salah(GAMBAR_SALAH);
   let lama;
   const r = await ubah('katalog', k => {
     const p = k.products.find(x => x.slug === slug);
@@ -89,9 +100,50 @@ async function unggahGambar(slug, value) {
     p.image_url = url;
     return k;
   });
-  const buang = r?.berubah ? lama : url;
-  if (buang?.startsWith('/gambar/')) await store().delete(buang.slice(1)).catch(() => {});
+  await buangGambar(r?.berubah ? lama : url);
   return r?.berubah ? json(200, { ok: true, url }) : json(404, { error: 'Data tidak ditemukan.' });
+}
+
+// Buat (id kosong) atau ubah artikel News
+async function simpanNews(id, value) {
+  const teks = (v, max) => typeof v === 'string' && v.trim().length <= max ? v.trim() : null;
+  const title = teks(value?.title, 150), body = teks(value?.body, 20000), source = teks(value?.source ?? '', 500);
+  if (!title) return salah('Isi judul artikel, maksimal 150 huruf.');
+  if (!body) return salah('Isi artikelnya, maksimal 20.000 huruf.');
+  if (source === null || (source && !/^https?:\/\/[^\s"'<>]+$/.test(source))) return salah('Alamat sumber harus diawali https://');
+  if (typeof value.is_published !== 'boolean') return salah();
+  const gambar = value.image ? await simpanGambar(value.image) : undefined;
+  if (gambar === null) return salah(GAMBAR_SALAH);
+
+  const kini = new Date().toISOString();
+  let lama;
+  const r = await ubah('news', n => {
+    let a = n.items.find(x => x.id === id);
+    if (!a) {
+      if (id) return null;
+      a = { id: crypto.randomBytes(5).toString('hex'), image_url: null, published_at: null, created_at: kini };
+      n.items.unshift(a);
+    }
+    lama = a.image_url;
+    Object.assign(a, { title, body, source, is_published: value.is_published, updated_at: kini });
+    if (gambar) a.image_url = gambar;
+    if (a.is_published) a.published_at ??= kini;
+    return n;
+  }, { items: [] });
+  if (gambar) await buangGambar(r.berubah ? lama : gambar);
+  return hasilUbah(r);
+}
+
+async function hapusNews(id) {
+  let buang;
+  const r = await ubah('news', n => {
+    const a = n.items.find(x => x.id === id);
+    if (!a) return null;
+    buang = a.image_url;
+    return { items: n.items.filter(x => x !== a) };
+  });
+  if (r?.berubah) await buangGambar(buang);
+  return hasilUbah(r);
 }
 
 // Pasang atau perbarui katalog dari private/katalog.json (buatan scripts/build-catalog.mjs).

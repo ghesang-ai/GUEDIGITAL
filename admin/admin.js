@@ -8,7 +8,8 @@ const LOGO = `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" he
 const MENU = [
   ['index', 'Dashboard', '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'],
   ['orders', 'Order', '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'],
-  ['products', 'Produk', '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>']
+  ['products', 'Produk', '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>'],
+  ['news', 'News', '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/>']
 ];
 
 // Navigasi atas dan bawah, sama untuk semua halaman admin
@@ -36,6 +37,24 @@ async function adminApi(nama, data, method = 'POST') {
 }
 const adminUpdate = (action, id, value) => adminApi('admin-update', { action, id, value });
 const adminData = params => adminApi('admin-data?' + new URLSearchParams(params), null, 'GET');
+
+// Gambar dikecilkan di browser dulu supaya unggahan ringan dan toko tetap cepat
+async function kecilkan(file, maks) {
+  const img = await createImageBitmap(file).catch(() => { throw new Error('File ini tidak bisa dibaca sebagai gambar.'); });
+  const skala = Math.min(1, maks / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * skala);
+  c.height = Math.round(img.height * skala);
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; // latar untuk gambar transparan yang disimpan sebagai JPG
+  let url = (g.drawImage(img, 0, 0, c.width, c.height), c.toDataURL('image/webp', .85));
+  if (!url.startsWith('data:image/webp')) { // Safari tidak bisa membuat WebP dan memberi PNG yang besar
+    g.globalCompositeOperation = 'destination-over';
+    g.fillRect(0, 0, c.width, c.height);
+    url = c.toDataURL('image/jpeg', .85);
+  }
+  const [, type, data] = url.match(/^data:(.*?);base64,(.*)$/);
+  return { type, data };
+}
 
 /* ---------- Order ---------- */
 const memuatBaris = n => '<div class="skel line"></div>'.repeat(n);

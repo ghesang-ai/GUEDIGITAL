@@ -192,3 +192,10 @@ footer .bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;b
 button.order{width:100%;text-align:left} button.order:hover b{color:var(--blue)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+/* News */
+#p-news>div{padding-top:48px;padding-bottom:110px}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:44px 24px;margin-top:36px}
+.nfoto{aspect-ratio:16/10;border-radius:var(--r);background:var(--surface);overflow:hidden;display:grid;place-items:center} .nfoto img{width:100%;height:100%;object-fit:cover} .nfoto svg{width:34%}
+.ncard small,.artikel small{display:block;font-size:14px;color:var(--muted);margin-top:18px}
+.ncard h2{font-size:21px;line-height:1.25;letter-spacing:-.025em;margin-top:6px;overflow-wrap:anywhere} .ncard p{font-size:15px;color:var(--muted);margin-top:8px} .ncard:hover h2{color:var(--blue)}
+.artikel .title{margin-top:8px;overflow-wrap:anywhere} .artikel .nfoto{margin-top:28px} .artikel p{margin-top:22px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.65}

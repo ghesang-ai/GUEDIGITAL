@@ -5,7 +5,8 @@
    order/<kode>       satu pesanan
    proses/<kode>      penanda pesanan lunas yang menunggu admin
    kode/<nominalId>   stok kode voucher: { sisa: [], terpakai: [] }
-   gambar/<nama>      gambar produk
+   news               semua artikel News: { items: [] }, terbaru di depan
+   gambar/<nama>      gambar produk dan artikel
    rahasia            kunci acak untuk sesi admin
    gagal/<ip>         hitungan salah password
    ============================================ */
