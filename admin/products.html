@@ -13,7 +13,7 @@
 </head>
 <body data-page="products">
 <main class="wrap adm">
-  <div class="head"><div><h1 class="title">Produk</h1><p class="lead">Buka produk untuk mengubah harga, status, gambar, dan stok kode.</p></div><div style="display:flex;gap:12px"><button class="btn sm soft" id="pasang">Perbarui katalog</button><button class="btn sm soft" id="segarkan">Segarkan</button></div></div>
+  <div class="head"><div><h1 class="title">Produk</h1><p class="lead">Buka produk untuk mengubah harga, stok, status, dan gambar. Harga dan stok tersimpan otomatis setelah kamu menekan Enter atau klik di luar kotaknya.</p></div><div style="display:flex;gap:12px"><button class="btn sm soft" id="pasang">Perbarui katalog</button><button class="btn sm soft" id="segarkan">Segarkan</button></div></div>
   <div class="tools">
     <div class="seg" id="seg" role="group" aria-label="Kategori">
       <button data-cat="all" aria-pressed="true">Semua</button><button data-cat="game" aria-pressed="false">Game</button><button data-cat="gift_card" aria-pressed="false">Gift Card</button><button data-cat="console" aria-pressed="false">Console</button>
@@ -77,7 +77,7 @@ const panel = p => `<div class="panel"><div class="panel-top">
   ${p.nominals.map(n => `<div class="nrow"><div><b>${escapeHtml(n.label)}</b><small>${escapeHtml(rincian(n))}</small></div>
   <div data-l="Modal">${modal(n) == null ? '–' : formatRupiah(modal(n))}</div>
   <div data-l="Harga jual"><input type="number" inputmode="numeric" min="1" value="${n.price || ''}" placeholder="Belum ada" data-harga="${n.id}" aria-label="Harga jual ${escapeHtml(n.label)}"></div>
-  <div data-l="Untung" class="untung">${untung(n)}</div><div data-l="Stok" class="${n.stock > 0 ? '' : 'bad'}">${n.stock}</div>
+  <div data-l="Untung" class="untung">${untung(n)}</div><div data-l="Stok"><input type="number" inputmode="numeric" min="0" max="99999" value="${n.stock}" class="${n.stock > 0 ? '' : 'bad'}" data-stok="${n.id}" aria-label="Stok ${escapeHtml(n.label)}"></div>
   <label class="sw"><input type="checkbox" role="switch" data-nominal="${n.id}" ${n.is_active ? 'checked' : ''} aria-label="Aktifkan ${escapeHtml(n.label)}"></label></div>`).join('')}</div>`;
 
 // Isi panel baru dibuat saat produknya dibuka
@@ -88,10 +88,11 @@ $('#produk').addEventListener('toggle', e => {
 }, true);
 
 $('#produk').onchange = e => {
-  const { produk, nominal, harga } = e.target.dataset;
+  const { produk, nominal, harga, stok } = e.target.dataset;
   if (produk) ubahStatus(e.target, 'toggle_product', _produk.find(p => p.slug === produk));
   if (nominal) ubahStatus(e.target, 'toggle_nominal', cariNominal(Number(nominal)));
   if (harga) ubahHarga(e.target, cariNominal(Number(harga)));
+  if (stok) ubahStok(e.target, cariNominal(Number(stok)));
 };
 
 async function ubahStatus(input, aksi, item) {
@@ -119,6 +120,22 @@ async function ubahHarga(input, n) {
     n.price = harga;
     input.closest('.nrow').querySelector('.untung').textContent = untung(n);
     showToast('Harga tersimpan.');
+  } catch (err) {
+    batal(err.message);
+  }
+  input.disabled = false;
+}
+
+// Stok hanya penanda bisa dibeli atau tidak, tidak berkurang sendiri saat ada penjualan
+async function ubahStok(input, n) {
+  const stok = Number(input.value), batal = m => { input.value = n.stock; showToast(m); };
+  if (input.value.trim() === '' || !Number.isInteger(stok) || stok < 0 || stok > 99999) return batal('Stok harus berupa angka bulat 0 sampai 99999.');
+  input.disabled = true;
+  try {
+    await adminUpdate('update_stock', n.id, stok);
+    n.stock = stok;
+    input.classList.toggle('bad', !stok);
+    showToast(!stok ? 'Stok tersimpan. Di toko tampil "Stok kosong".' : !n.price ? 'Stok tersimpan. Isi juga harganya supaya bisa dibeli.' : !n.is_active ? 'Stok tersimpan. Aktifkan pilihan ini supaya tampil di toko.' : 'Stok tersimpan. Pilihan ini bisa dibeli.');
   } catch (err) {
     batal(err.message);
   }
@@ -191,7 +208,7 @@ $('#berkas-katalog').onchange = async e => {
   const file = e.target.files[0];
   e.target.value = '';
   if (!file) return;
-  if (_produk.length && !confirm('Semua harga akan mengikuti file ini. Harga yang pernah kamu ubah sendiri akan tertimpa. Lanjutkan?')) return;
+  if (_produk.length && !confirm('Semua harga dan stok akan mengikuti file ini. Yang pernah kamu ubah sendiri akan tertimpa. Lanjutkan?')) return;
   const pulih = tombolMemuat($('#pasang'), 'Memasang');
   try {
     const isi = await file.text().then(JSON.parse).catch(() => { throw new Error('File ini bukan katalog. Pilih katalog.json dari folder private.'); });

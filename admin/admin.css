@@ -36,10 +36,10 @@ a.stat:hover{background:#eef0f4}
 .panel{background:var(--surface);border-radius:var(--r);padding:8px 24px 16px;margin-bottom:24px}
 .panel-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0}
 .panel-top .btn.soft{background:#fff} .panel-top .btn.soft:hover{background:#e9ebf0} .panel-top .sw{margin-right:auto}
-.nrow{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 136px 1fr 60px 52px;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.nrow{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 136px 1fr 88px 52px;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
 .nrow.kepala{color:var(--muted);font-size:14px} .nrow b{font-weight:600;display:block} .nrow small{font-size:14px;color:var(--muted)}
 .nrow input[type=number]{width:100%;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;font-size:16px;font-weight:600;outline:0;transition:border-color .2s;appearance:textfield;-moz-appearance:textfield}
-.nrow input[type=number]:focus{border-color:var(--blue)} .nrow input::-webkit-inner-spin-button{display:none}
+.nrow input[type=number]:focus{border-color:var(--blue)} .nrow input.bad{color:var(--red)} .nrow input::-webkit-inner-spin-button{display:none}
 .nrow [data-l]::before{content:none}
 
 /* Sakelar */
@@ -65,9 +65,10 @@ dialog h2{font-size:26px} dialog .lead{font-size:16px;margin:10px 0 22px}
   .aksi{grid-column:2/-1;display:flex;flex-wrap:wrap;margin-top:8px} .aksi:empty{display:none}
   .nrow.kepala{display:none}
   .panel{padding:4px 16px 12px}
-  .nrow{grid-template-columns:1fr 1fr 52px;gap:8px 12px;padding:16px 0}
+  .nrow{grid-template-columns:1fr 1fr 88px;gap:8px 12px;padding:16px 0}
   .nrow>:nth-child(1){grid-column:1/3} .nrow>:nth-child(6){grid-column:3;grid-row:1}
-  .nrow>:nth-child(3){grid-column:1/-1;grid-row:3}
-  .nrow>:nth-child(5){grid-column:3}
+  .nrow>:nth-child(6){justify-self:end}
+  .nrow>:nth-child(4){grid-column:2/-1}
+  .nrow>:nth-child(3){grid-column:1/3;grid-row:3} .nrow>:nth-child(5){grid-column:3;grid-row:3}
   .nrow [data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted)}
 }

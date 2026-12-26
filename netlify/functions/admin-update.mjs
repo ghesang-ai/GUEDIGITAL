@@ -23,6 +23,7 @@ const AKSI = {
   toggle_product: async (slug, v) => typeof v === 'boolean' ? hasilUbah(await ubahProduk(slug, { is_active: v })) : salah(),
   toggle_nominal: async (id, v) => typeof v === 'boolean' ? hasilUbah(await ubahNominal(id, { is_active: v })) : salah(),
   update_price: async (id, v) => Number.isInteger(v) && v > 0 && v <= 1e9 ? hasilUbah(await ubahNominal(id, { price: v })) : salah(),
+  update_stock: async (id, v) => Number.isInteger(v) && v >= 0 && v <= 99999 ? hasilUbah(await ubahNominal(id, { stock: v })) : salah(),
   upload_image: unggahGambar,
   add_codes: tambahKode,
   import_catalog: pasangKatalog,
@@ -94,7 +95,7 @@ async function unggahGambar(slug, value) {
 }
 
 // Pasang atau perbarui katalog dari private/katalog.json (buatan scripts/build-catalog.mjs).
-// Harga mengikuti file. Gambar, status tampil, dan stok kode yang sudah diatur admin dipertahankan
+// Harga dan stok mengikuti file. Gambar, status tampil, dan stok kode yang sudah diatur admin dipertahankan
 async function pasangKatalog(_id, value) {
   const teks = v => typeof v === 'string' && v.length <= 300, uang = v => Number.isInteger(v) && v >= 0 && v <= 1e9;
   const sah = Array.isArray(value?.products) && value.products.length && value.products.every(p =>
