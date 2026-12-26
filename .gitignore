@@ -3,3 +3,15 @@
 node_modules/
 .netlify/
 *.log
+
+# Harga modal supplier: jangan pernah ikut ter-publish
+private/
+
+# Repo ini publik: data pelanggan, nama supplier, dan margin tidak boleh ikut
+Contact Customer/
+scripts/
+
+# File kerja lokal
+supabase/
+preview-catalog.js
+preview-redesign.html

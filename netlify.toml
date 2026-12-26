@@ -8,6 +8,73 @@
   to = "/.netlify/functions/:splat"
   status = 200
 
+# File kerja yang tidak boleh terbuka untuk umum
+[[redirects]]
+  from = "/private/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/Contact Customer/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/Contact%20Customer/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/supabase/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/supabase-setup.sql"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/preview-redesign.html"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/preview-catalog.js"
+  to = "/index.html"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -16,5 +83,6 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [build.environment]
+  NODE_VERSION = "22"
   SECRETS_SCAN_OMIT_KEYS = "APP_URL,APP_NAME,MIDTRANS_ENV"
   SECRETS_SCAN_OMIT_PATHS = ".env.example,CLAUDE.md,supabase-setup.sql"

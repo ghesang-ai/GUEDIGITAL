@@ -1,5 +1,5 @@
 // GUEDIGITAL — Edge Function: inject config ke HTML
-// Meng-inject SUPABASE_URL, SUPABASE_ANON_KEY, dan MIDTRANS_CLIENT_KEY
+// Meng-inject MIDTRANS_CLIENT_KEY dan MIDTRANS_ENV
 // ke dalam HTML sebelum dikirim ke browser
 
 import { Context } from "https://edge.netlify.com";
@@ -16,9 +16,8 @@ export default async (request: Request, context: Context) => {
   // Inject config ke window.__CONFIG__
   const config = `<script>
     window.__CONFIG__ = {
-      SUPABASE_URL: "${Netlify.env.get('SUPABASE_URL') || ''}",
-      SUPABASE_ANON_KEY: "${Netlify.env.get('SUPABASE_ANON_KEY') || ''}",
-      MIDTRANS_CLIENT_KEY: "${Netlify.env.get('MIDTRANS_CLIENT_KEY') || ''}"
+      MIDTRANS_CLIENT_KEY: "${Netlify.env.get('MIDTRANS_CLIENT_KEY') || ''}",
+      MIDTRANS_ENV: "${Netlify.env.get('MIDTRANS_ENV') || 'sandbox'}"
     };
   </script>`;
 
@@ -40,4 +39,5 @@ export default async (request: Request, context: Context) => {
   });
 };
 
-export const config = { path: "/*" };
+// File statis dan function tidak perlu lewat sini: hemat kuota
+export const config = { path: "/*", excludedPath: ["/assets/*", "/admin/*", "/gambar/*", "/api/*", "/.netlify/*"] };
