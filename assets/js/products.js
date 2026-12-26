@@ -73,9 +73,10 @@ function setCat(c) {
 }
 
 function initCatalog() {
-  $('#seg').onclick = e => e.target.dataset.cat && setCat(e.target.dataset.cat);
+  $('#seg').onclick = e => { if (e.target.dataset.cat) setCat(e.target.dataset.cat); };
   $('#q').oninput = renderCatalog;
-  $('#grid').onclick = e => e.target.id === 'muat-ulang' && loadProducts();
+  // Harus pakai { }: penangan yang mengembalikan false membatalkan klik ke halaman produk
+  $('#grid').onclick = e => { if (e.target.id === 'muat-ulang') loadProducts(); };
   $('#more').onclick = () => { _semua = true; renderCatalog(); $$('.tile')[FIRST]?.focus({ preventScroll: true }); };
   $$('.nav-links [data-cat]').forEach(a => a.addEventListener('click', () => { $('#q').value = ''; setCat(a.dataset.cat); }));
 }
