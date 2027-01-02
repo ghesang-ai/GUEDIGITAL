@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apple Gift Card (iTunes) untuk iPhone — GUEDIGITAL</title>
+<meta name="description" content="Beli Apple Gift Card atau iTunes Gift Card untuk isi saldo Akun Apple. Cek region, pilih nominal, dan ikuti cara tukar kode di iPhone, iPad, Mac, atau Windows.">
+<link rel="canonical" href="https://guedigital.id/apple-gift-card">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+/* Khusus halaman ini, sisanya ikut main.css */
+.hero h1{font-size:clamp(35px,6.6vw,76px)}
+#kegunaan{scroll-margin-top:50px}
+.beli{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.beli .pills{margin-top:14px}
+.beli h3,.guna h3{font-size:21px;letter-spacing:-.025em}
+.beli .region{margin-top:36px}
+.beli .opts{grid-template-columns:repeat(3,1fr)}
+.beli .skel{min-height:420px}
+.cek{margin:24px 0 0 1.2em;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.cek b{color:var(--ink);font-weight:600}
+.guna{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;margin-top:48px}
+.guna ul,.daftar{list-style:none;margin-top:12px}
+.guna li,.daftar li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.guna li:last-child,.daftar li:last-child{border:0}
+.guna li b,.daftar b{display:block;font-weight:600} .guna li span,.daftar span{color:var(--muted);font-size:15px}
+.guna .ico,.daftar .ico{margin-top:3px;color:var(--green);stroke-width:2.4} .tidak .ico{color:var(--red)}
+.alat{display:flex;gap:4px;margin-top:32px;background:#171c2c;border-radius:var(--pill);padding:4px;width:max-content;max-width:100%}
+.alat button{min-height:44px;padding:0 18px;border-radius:var(--pill);font-size:15px;font-weight:600;color:#a9b1c4;white-space:nowrap;transition:background .2s,color .2s}
+.alat button[aria-selected=true]{background:#fff;color:var(--ink)}
+.dark :focus-visible{outline-color:#fff}
+.dark{padding-bottom:clamp(64px,9vw,112px)} .dark .wrap{display:block}
+.dark .steps{counter-reset:n;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+.dark .steps li{counter-increment:n}
+.dark .steps li>b::before{content:counter(n) ". "}
+.layar{position:relative;box-sizing:content-box;width:min(266px,100% - 14px);aspect-ratio:589/1280;margin-bottom:24px;border:7px solid #262b3b;border-radius:42px;background:#1c1c1e;overflow:hidden}
+.layar img{position:absolute;inset:auto 0 0;display:block;width:100%;height:auto}
+.layar i{position:absolute;border:3px solid var(--cyan);border-radius:var(--pill);box-shadow:0 0 0 5px rgba(25,200,255,.25)}
+.dark .kecil{color:#a9b1c4;font-size:15px;max-width:38em;margin-top:36px} .dark .kecil a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.aman,.resmi{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start} .aman h3{font-size:21px;letter-spacing:-.025em}
+.promo .daftar .ico{width:20px;order:0;justify-self:auto}
+.aman .sec-h,.resmi .sec-h{font-size:clamp(30px,3.8vw,44px)}
+.resmi{margin-top:clamp(56px,8vw,96px);padding-inline:clamp(0px,6vw,72px)} .resmi .daftar{margin-top:-12px} .resmi a{color:var(--blue);font-weight:600}
+.dark .btn{margin-top:32px}
+.pemilik{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:0} .pemilik .sec-h{font-size:clamp(30px,3.8vw,44px)} .pemilik .btn{margin-top:24px} .usaha{margin-top:16px;color:var(--muted)} .usaha a{color:var(--blue);font-weight:600}
+.ig{display:block;background:#0b0f14;border-radius:var(--r-lg);overflow:hidden;padding:8px 12px 12px} .ig img{display:block;width:100%;height:auto}
+.bukti{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+.bukti .layar{display:block;border-color:var(--ink)} .bukti b{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:4px} .bukti span{color:var(--muted);font-size:15px}
+.tutup{text-align:center;padding-top:0} .tutup .lead{margin-inline:auto} .tutup .btn{margin-top:28px}
+/* Bar beli di HP: muncul saat bagian harga dan penutup tidak terlihat */
+.melayang{display:none}
+.faq details a{color:var(--blue);font-weight:600}
+@media(max-width:860px){
+  .beli,.guna,.aman,.resmi,.pemilik{grid-template-columns:1fr;gap:36px} .resmi{padding-inline:0;gap:24px} .resmi .daftar{margin-top:0}
+  .dark .steps{grid-template-columns:1fr;gap:28px}
+  .dark .btn{display:none}
+  .melayang{display:flex;align-items:center;justify-content:space-between;gap:20px;position:fixed;inset:auto 0 0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));transform:translateY(100%);visibility:hidden;transition:transform .25s var(--ease),visibility .25s}
+  .melayang.on{transform:none;visibility:visible}
+  .melayang small{display:block;color:var(--muted);font-size:14px} .melayang strong{font-size:20px;letter-spacing:-.03em}
+  /* Layar iPhone digeser ke samping, kartu berikutnya sedikit terlihat */
+  .geser.geser.geser{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(72%,270px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+  .geser::-webkit-scrollbar{display:none} .geser li{scroll-snap-align:start}
+}
+@media(max-width:560px){
+  .beli .opts{grid-template-columns:1fr 1fr}
+  .alat{width:100%} .alat button{flex:1 1 auto;padding:0 10px;font-size:14px}
+}
+</style>
+</head>
+<body class="flow">
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="/#home"><span data-logo></span>GUEDIGITAL</a>
+  <nav class="nav-links" aria-label="Halaman ini"><a href="#beli">Harga</a><a href="#kegunaan">Kegunaan</a><a href="#tukar">Cara tukar</a><a href="#tanya">Tanya jawab</a></nav>
+  <a class="btn sm" href="/#history">Cek pesanan</a>
+</div></header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Apple Gift Card<br>untuk iPhone kamu.</h1>
+      <p>Dulu dikenal sebagai iTunes Gift Card. Isi saldo Akun Apple, lalu pakai untuk aplikasi, game, iCloud+, dan Apple Music.</p>
+      <a class="btn" href="#beli">Pilih nominal</a>
+    </div>
+    <div class="fan"><img src="/assets/img/hero-gift-card.webp" width="2000" height="798" alt="Lima kartu Apple Gift Card dengan motif berbeda" fetchpriority="high"></div>
+  </div>
+
+  <section id="beli" class="wrap beli">
+    <div>
+      <h2 class="sec-h">Cek region dulu, baru pilih nominal.</h2>
+      <p class="lead">Kode hanya bisa ditukar di Akun Apple dengan region yang sama.</p>
+      <div class="region">
+        <h3 id="r-judul">Region Akun Apple kamu</h3>
+        <div class="pills" id="regs" role="group" aria-labelledby="r-judul"></div>
+      </div>
+      <ol class="cek" aria-label="Cara melihat region di iPhone">
+        <li>Buka <b>Pengaturan</b>, lalu ketuk nama kamu.</li>
+        <li>Ketuk <b>Media &amp; Pembelian</b>, lalu lihat akunnya.</li>
+        <li>Region tertulis di <b>Negara/Wilayah</b>.</li>
+      </ol>
+    </div>
+    <div>
+      <div id="noms" aria-live="polite" aria-busy="true"><div class="skel"></div></div>
+      <div class="paybar" id="bayar" hidden><div><small id="b-ket"></small><strong id="b-total"></strong></div><a class="btn" id="b-beli" href="/#voucher/apple-itunes">Beli</a></div>
+    </div>
+  </section>
+
+  <section id="kegunaan" class="wrap" style="padding-top:0">
+    <h2 class="sec-h">Saldonya bisa untuk apa saja?</h2>
+    <p class="lead">Ketentuan ini berlaku untuk saldo Akun Apple region Indonesia.</p>
+    <div class="guna">
+      <div><h3>Bisa dipakai</h3><ul data-ikon="ya">
+        <li><div><b>Aplikasi dan game</b><span>Aplikasi berbayar di App Store.</span></div></li>
+        <li><div><b>Item di dalam game</b><span>Diamond, skin, atau battle pass yang dibayar lewat App Store.</span></div></li>
+        <li><div><b>Penyimpanan iCloud+</b><span>Ruang tambahan untuk foto dan cadangan iPhone.</span></div></li>
+        <li><div><b>Langganan</b><span>Apple Music dan langganan lain yang ditagih lewat Akun Apple.</span></div></li>
+      </ul></div>
+      <div class="tidak"><h3>Tidak bisa dipakai</h3><ul data-ikon="tidak">
+        <li><div><b>Membeli iPhone atau aksesori</b><span>Saldo tidak berlaku di Apple Store.</span></div></li>
+        <li><div><b>Diuangkan atau dipindahkan</b><span>Saldo menetap di akun yang menukarkan kode.</span></div></li>
+        <li><div><b>Mengirim hadiah dari App Store</b><span>Fitur hadiah perlu metode bayar lain.</span></div></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="dark" id="tukar"><div class="wrap">
+    <div class="copy">
+      <h2 class="sec-h">Tukar kodenya di perangkat kamu.</h2>
+      <div class="alat" role="tablist" aria-label="Perangkat">
+        <button role="tab" id="t-ios" aria-controls="s-ios" aria-selected="true">iPhone &amp; iPad</button><button role="tab" id="t-mac" aria-controls="s-mac" aria-selected="false" tabindex="-1">Mac</button><button role="tab" id="t-win" aria-controls="s-win" aria-selected="false" tabindex="-1">Windows</button>
+      </div>
+      <ol class="steps geser" role="tabpanel" id="s-ios" aria-labelledby="t-ios" tabindex="0">
+        <li><div class="layar"><img src="/assets/img/redeem-iphone-1.webp" width="589" height="831" loading="lazy" alt="Halaman akun App Store dengan tombol Redeem Code di tengah"><i style="left:34%;right:34%;top:72.6%;height:7.4%"></i></div><b>Ketuk Redeem Code</b>Buka App Store, ketuk foto profil di kanan atas, lalu gulir ke bawah.</li>
+        <li><div class="layar"><img src="/assets/img/redeem-iphone-2.webp" width="589" height="1280" loading="lazy" alt="Layar Redeem Gift Card dengan tombol Enter Code Manually di bawah"><i style="left:8%;right:8%;top:90%;height:6.5%"></i></div><b>Pilih Enter Code Manually</b>Kode dari GUEDIGITAL berupa teks, jadi tidak perlu kamera.</li>
+        <li><div class="layar"><img src="/assets/img/redeem-iphone-3.webp" width="589" height="1280" loading="lazy" alt="Layar Redeem with Code dengan kolom Code dan tombol Redeem"><i style="left:7.5%;right:7.5%;top:31.7%;height:6.4%"></i></div><b>Tempel kode, lalu ketuk Redeem</b>Salin kodenya dari WhatsApp atau halaman Pesanan. Setelah diterima, saldo bertambah di Akun Apple kamu.</li>
+      </ol>
+      <ol class="steps" role="tabpanel" id="s-mac" aria-labelledby="t-mac" hidden>
+        <li><b>Buka App Store</b>Klik nama kamu di bar samping, atau klik Masuk.</li>
+        <li><b>Klik Tukarkan Kode</b>Masuk ke Akun Apple kalau diminta.</li>
+        <li><b>Masukkan kode secara manual</b>Tempel 16 karakter kode, lalu ikuti petunjuk di layar.</li>
+      </ol>
+      <ol class="steps" role="tabpanel" id="s-win" aria-labelledby="t-win" hidden>
+        <li><b>Buka aplikasi Apple Music atau Apple TV</b>Klik nama kamu di bagian bawah bar samping.</li>
+        <li><b>Klik Tukarkan</b>Masuk ke Akun Apple kalau diminta.</li>
+        <li><b>Masukkan kode</b>Ikuti petunjuk di layar, lalu klik Tukarkan.</li>
+      </ol>
+      <p class="kecil">Di iPhone berbahasa Indonesia, Redeem Code tertulis Tukarkan Kode. Nama menu bisa sedikit berbeda menurut versi sistem. Lihat <a href="https://support.apple.com/id-id/118242" target="_blank" rel="noopener">panduan resmi Apple</a>.</p>
+      <a class="btn" href="#beli">Pilih nominal</a>
+    </div>
+  </div></section>
+
+  <section class="wrap" id="aman">
+    <div class="promo aman">
+      <div><h2 class="sec-h">Tukar kode hanya di App Store.</h2>
+      <p class="lead">Di iPhone, iPad, dan Mac, pakai App Store. Di Windows, pakai aplikasi Apple Music atau Apple TV. Satu-satunya website penukaran adalah milik Apple, yaitu apple.com/redeem.</p></div>
+      <div><h3>Jangan masukkan kode kamu di sini</h3><ul class="daftar tidak" data-ikon="tidak">
+        <li><div><b>Situs penukar ke saldo crypto</b><span>Apple Gift Card tidak bisa menjadi saldo crypto. Kode yang kamu masukkan bisa langsung dipakai penipu.</span></div></li>
+        <li><div><b>Situs cek saldo atau aktivasi kode</b><span>Kode dari GUEDIGITAL tidak perlu diaktifkan di website mana pun.</span></div></li>
+        <li><div><b>Chat yang meminta foto atau kode voucher</b><span>Termasuk untuk membayar tagihan, pajak, denda, atau menebus hadiah.</span></div></li>
+      </ul></div>
+    </div>
+    <div class="resmi">
+      <div><h2 class="sec-h">Belanja di alamat resmi kami.</h2>
+      <p class="lead">Toko resmi GUEDIGITAL ada di guedigital.id. Kami menjual voucher, bukan menukar kode menjadi uang atau crypto.</p></div>
+      <ul class="daftar" data-ikon="ya">
+        <li><div><b>Periksa alamatnya</b><span>Pastikan tertulis guedigital.id sebelum membayar.</span></div></li>
+        <li><div><b>Pesanan bisa dilacak</b><span>Setiap pembelian punya Order ID yang bisa dicek di halaman Pesanan.</span></div></li>
+        <li><div><b>Kode kamu tidak pernah kami minta</b><span>Kami juga tidak meminta password Akun Apple kamu.</span></div></li>
+        <li><div><b>Ada yang bisa dihubungi</b><span>Tanya dulu sebelum membeli lewat <a href="https://wa.me/6281382097446" target="_blank" rel="noopener">WhatsApp 0813-8209-7446</a>.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap pemilik" id="pemilik">
+    <div><h2 class="sec-h">Ini pemilik GUEDIGITAL.</h2>
+    <p class="lead">GUEDIGITAL dimiliki oleh Ghesang Pratano. Cek sendiri: link di profil Instagram @ghesang mengarah ke guedigital.id.</p>
+    <p class="usaha">Ghesang juga pemilik GondulGendil, rental mainan anak di Jakarta Selatan dan Tangerang Selatan. Lihat <a href="https://www.instagram.com/gondulgendil/" target="_blank" rel="noopener">Instagram @gondulgendil</a>.</p>
+    <a class="btn soft" href="https://www.instagram.com/ghesang/" target="_blank" rel="noopener">Lihat Instagram @ghesang</a></div>
+    <a class="ig" href="https://www.instagram.com/ghesang/" target="_blank" rel="noopener" aria-label="Buka profil Instagram @ghesang"><img src="/assets/img/pemilik-instagram.webp" width="589" height="258" loading="lazy" alt="Profil Instagram @ghesang atas nama Ghesang Pratano dengan link guedigital.id"></a>
+  </section>
+
+  <section class="wrap" id="bukti" style="padding-top:0">
+    <h2 class="sec-h">Sudah dibayar, kodenya sudah dikirim.</h2>
+    <p class="lead">Tiga pembelian Apple Gift Card Amerika Serikat lewat WhatsApp kami. Data pembeli dan kodenya kami samarkan.</p>
+    <ul class="bukti geser" tabindex="0" aria-label="Bukti transaksi">
+      <li><a class="layar" href="/assets/img/bukti-transaksi-1.webp" target="_blank" rel="noopener" aria-label="Perbesar bukti transaksi 1"><img src="/assets/img/bukti-transaksi-1.webp" width="589" height="1280" loading="lazy" alt="Chat WhatsApp berisi bukti transfer Rp5.985.000 dan pengiriman tiga kode US$100 yang disamarkan"></a><b>3 kartu US$100</b><span>Dibayar Rp5.985.000 pada 16 November 2026. Kode dikirim di hari yang sama.</span></li>
+      <li><a class="layar" href="/assets/img/bukti-transaksi-2.webp" target="_blank" rel="noopener" aria-label="Perbesar bukti transaksi 2"><img src="/assets/img/bukti-transaksi-2.webp" width="589" height="1280" loading="lazy" alt="Chat WhatsApp berisi dua kode US$100 yang disamarkan dan layar saldo bertambah US$100 dari pembeli"></a><b>2 kartu US$100</b><span>Pembeli mengirim layar setelah menukar kode: saldo bertambah US$100.</span></li>
+      <li><a class="layar" href="/assets/img/bukti-transaksi-3.webp" target="_blank" rel="noopener" aria-label="Perbesar bukti transaksi 3"><img src="/assets/img/bukti-transaksi-3.webp" width="589" height="1280" loading="lazy" alt="Chat WhatsApp berisi bukti transfer Rp7.960.000 dan pengiriman empat kode US$100 yang disamarkan"></a><b>4 kartu US$100</b><span>Dibayar Rp7.960.000 pada 25 Oktober 2026. Kode dikirim di hari yang sama.</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap faq" id="tanya">
+    <h2 class="sec-h">Sering ditanyakan</h2>
+    <div data-faq>
+      <details><summary>Apa bedanya iTunes Gift Card dan Apple Gift Card?</summary><p>Untuk mengisi saldo Akun Apple, cara pakainya sama. iTunes Gift Card adalah nama lama yang masih sering dipakai.</p></details>
+      <details><summary>Bagaimana saya menerima kodenya?</summary><p>Setelah pembayaran terverifikasi, kode dikirim ke WhatsApp dan tampil di halaman Pesanan. Kalau kamu mengisi email saat membeli, lihat kodenya di halaman Pesanan.</p></details>
+      <details><summary>Kenapa kode saya ditolak?</summary><p>Cek dulu region akun kamu. Lalu periksa karakter yang mirip, seperti O dan 0, B dan 8, atau S dan 5. Kalau masih ditolak, <a href="https://wa.me/6281382097446" target="_blank" rel="noopener">hubungi kami lewat WhatsApp</a> dengan Order ID dan isi pesan errornya. Kodenya tidak perlu dikirim.</p></details>
+      <details><summary>Saldo sudah masuk, kenapa masih diminta kartu?</summary><p>Menurut Apple, pembelian tertentu tetap memerlukan kartu yang terdaftar walaupun kamu membayar dengan saldo. Kalau harga melebihi saldo, sisanya juga perlu metode bayar lain.</p></details>
+      <details><summary>Bolehkah saya ganti region supaya kodenya bisa dipakai?</summary><p>Bisa, tetapi saldo lama harus dihabiskan dan langganan yang menghalangi harus dibatalkan dulu. Lebih mudah membeli kode sesuai region akun kamu sekarang. <a href="https://support.apple.com/id-id/118283" target="_blank" rel="noopener">Baca syarat dari Apple</a>.</p></details>
+      <details><summary>Bisakah saldo Apple dipakai di website lain?</summary><p>Tidak. Saldonya hanya untuk pembelian di layanan Apple. Kamu tetap bisa membayar item game atau langganan aplikasi lain, asalkan pembayarannya lewat App Store di dalam aplikasi itu.</p></details>
+      <details><summary>Saya terlanjur memasukkan kode di website lain. Harus bagaimana?</summary><p>Segera coba tukarkan kodenya di App Store. Kalau sudah terpakai, simpan bukti pembelian dan tangkapan layar situsnya, lalu <a href="https://support.apple.com/id-id/120933" target="_blank" rel="noopener">hubungi Dukungan Apple</a>.</p></details>
+      <details><summary>Ada biaya tambahan?</summary><p>Biaya admin Rp1.000 per transaksi. Total di halaman ini sudah termasuk biaya itu.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap tutup" id="penutup">
+    <h2 class="sec-h">Siap isi saldo Apple kamu?</h2>
+    <p class="lead">Beli tanpa daftar akun. Bayar pakai QRIS, transfer bank, atau dompet digital.</p>
+    <a class="btn" href="#beli">Pilih nominal</a>
+  </section>
+</main>
+
+<div class="melayang" id="melayang"><div><small id="m-ket"></small><strong id="m-total"></strong></div><a class="btn" id="m-beli" href="#beli">Beli</a></div>
+
+<footer><div class="wrap"><p>GUEDIGITAL tidak pernah meminta kode voucher atau password kamu lewat chat.</p>
+  <div class="bar"><span>© 2027 GUEDIGITAL</span><span>Apple, iPhone, iTunes, dan App Store adalah merek milik Apple Inc. GUEDIGITAL tidak berafiliasi dengan Apple.</span></div></div></footer>
+
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/art.js"></script>
+<script>
+const ADMIN_FEE = 1000; // samakan dengan app.js
+const SLUG = 'apple-itunes';
+let produk = null, region = 'Indonesia', pilih = null;
+const ikon = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+
+$('[data-logo]').innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="52" fill="#3157ff"/><g transform="translate(30 30) scale(.7)">${S.g}</g></svg>`;
+$$('[data-ikon] li').forEach(li => li.insertAdjacentHTML('afterbegin', ikon(li.parentNode.dataset.ikon === 'ya' ? 'm5 12.5 4.5 4.5L19 7.5' : 'M6 6l12 12M18 6 6 18')));
+$$('[data-faq] summary').forEach(s => s.insertAdjacentHTML('beforeend', ikon('M12 5v14M5 12h14')));
+addEventListener('scroll', () => $('#nav').classList.toggle('stuck', scrollY > 8), { passive: true });
+
+const siap = n => n.stock > 0 && n.price > 0;
+
+async function muat() {
+  $('#noms').setAttribute('aria-busy', 'true');
+  $('#noms').innerHTML = '<div class="skel"></div>';
+  $('#bayar').hidden = true;
+  try {
+    const { products } = await panggilApi('katalog');
+    produk = products.find(p => p.slug === SLUG);
+    if (!produk) throw new Error('Apple Gift Card sedang tidak tersedia. Coba lagi nanti, ya.');
+    const ada = [...new Set(produk.nominals.filter(siap).map(n => n.region))];
+    if (!ada.includes(region)) region = ada[0];
+    $('#regs').innerHTML = ada.map(r => `<button type="button" data-r="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('');
+    tampil();
+  } catch (err) {
+    console.error('muat:', err);
+    $('#noms').innerHTML = kotakGagal(err.message || 'Harga gagal dimuat. Coba lagi, ya.', 'ulang');
+  }
+  $('#noms').setAttribute('aria-busy', 'false');
+}
+
+function tampil() {
+  const list = produk.nominals.filter(n => n.region === region && siap(n));
+  if (!list.includes(pilih)) pilih = list[0];
+  $$('#regs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === region));
+  if (!pilih) return void ($('#noms').innerHTML = '<div class="empty">Stok sedang kosong. Coba lagi nanti, ya.</div>');
+  $('#noms').innerHTML = `<fieldset class="group" style="margin-top:0"><legend>Nominal ${escapeHtml(region)}</legend><div class="opts">${list.map(n => `<label class="opt"><input type="radio" name="nom" value="${n.id}" ${n === pilih ? 'checked' : ''}><b>${escapeHtml(n.label)}</b><span>${formatRupiah(n.price)}</span></label>`).join('')}</div></fieldset>`;
+  total();
+}
+
+function total() {
+  $('#b-ket').textContent = `Sudah termasuk admin ${formatRupiah(ADMIN_FEE)}`;
+  $('#b-total').textContent = formatRupiah(pilih.price + ADMIN_FEE);
+  $('#b-beli').href = `/#voucher/${SLUG}/${pilih.id}`;
+  $('#bayar').hidden = false;
+  $('#m-ket').textContent = `Saldo ${pilih.label}, ${region}`;
+  $('#m-total').textContent = formatRupiah(pilih.price + ADMIN_FEE);
+  $('#m-beli').href = $('#b-beli').getAttribute('href');
+}
+
+$('#regs').onclick = e => { const b = e.target.closest('button'); if (b) { region = b.dataset.r; tampil(); } };
+$('#noms').onclick = e => { if (e.target.id === 'ulang') muat(); };
+$('#noms').onchange = e => { pilih = produk.nominals.find(n => n.id === Number(e.target.value)); total(); };
+
+// Tab perangkat, bisa juga dengan tombol panah
+const tab = $$('[role=tab]');
+const buka = t => tab.forEach(x => {
+  const on = x === t;
+  x.setAttribute('aria-selected', on);
+  x.tabIndex = on ? 0 : -1;
+  document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+});
+tab.forEach((t, i) => {
+  t.onclick = () => buka(t);
+  t.onkeydown = e => {
+    const arah = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!arah) return;
+    const x = tab[(i + arah + tab.length) % tab.length];
+    buka(x); x.focus();
+  };
+});
+
+const terlihat = new Set();
+const pantau = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? terlihat.add(e.target) : terlihat.delete(e.target));
+  $('#melayang').classList.toggle('on', !!pilih && !terlihat.size);
+}, { rootMargin: '-150px 0px 0px' });
+[$('.hero'), $('#beli'), $('#penutup')].forEach(x => pantau.observe(x));
+
+muat();
+</script>
+</body>
+</html>
