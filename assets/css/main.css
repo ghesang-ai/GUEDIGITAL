@@ -49,6 +49,7 @@ p{text-wrap:pretty}
 .hero h1{font-size:clamp(44px,7.4vw,84px);letter-spacing:-.045em;line-height:1.02}
 .hero p{margin:20px auto 28px;color:var(--muted);font-size:clamp(17px,2vw,21px);max-width:34em}
 .hero p,.hero .btn{position:relative}
+.hero .hero-link{margin:14px auto 0;font-size:16px;z-index:1} .hero-link a{display:inline-flex;align-items:center;gap:2px;min-height:44px;color:var(--blue);font-weight:600} .hero-link a:hover{text-decoration:underline} .hero-link .ico{width:18px;height:18px}
 /* Lebar minimum 760px: di ponsel sisi kiri-kanan terpotong supaya kartu tengah tetap terbaca */
 .fan{display:flex;justify-content:center;margin-top:clamp(20px,3vw,36px);padding-bottom:24px}
 .fan img{flex:none;display:block;width:clamp(760px,92vw,1240px);height:auto;transform:translateX(1.475%)} /* kartu tengah di gambar ada di 48,5% */
